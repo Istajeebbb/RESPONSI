@@ -1,0 +1,72 @@
+[
+  {
+    "nim": "2201010001",
+    "nama": "Ahmad Suparjo",
+    "jurusan": "Teknologi Informasi",
+    "ipk": 3.75,
+    "status":"Aktif"
+  },
+  {
+    "nim": "2201010002",
+    "nama": "Siti Nurhaliza",
+    "jurusan": "Teknologi Informasi",
+    "ipk": 2.78,
+    "status":"Cuti"
+  },
+  {
+    "nim": "2201010003",
+    "nama": "Budi Santoso",
+    "jurusan": "Bioteknologi",
+    "ipk": 2.55,
+    "status":"Cuti"
+  },
+  {
+    "nim": "2201010004",
+    "nama": "Dewi Lestari",
+    "jurusan": "Teknologi Informasi",
+    "ipk": 3.85,
+    "status": "Aktif"
+  },
+  {
+    "nim": "2201010005",
+    "nama": "Rizki Prasetyo",
+    "jurusan": "Arsitektur",
+    "ipk": 2.95,
+    "status": "Aktif"
+  },
+  {
+    "nim": "2201010006",
+    "nama": "Anisa Rahmawati",
+    "jurusan": "Bioteknologi",
+    "ipk": 3.60,
+    "status": "Aktif"
+  },
+  {
+    "nim": "2201010007",
+    "nama": "Fahmi Hidayat",
+    "jurusan": "Arsitektur",
+    "ipk": 2.40,
+    "status": "Cuti"
+  },
+  {
+    "nim": "2201010008",
+    "nama": "Putri Amelia",
+    "jurusan": "Bioteknologi",
+    "ipk": 3.90,
+    "status": "Aktif"
+  },
+  {
+    "nim": "2201010009",
+    "nama": "Hendra Gunawan",
+    "jurusan": "Teknologi Informasi",
+    "ipk": 2.85,
+    "status": "Aktif"
+  },
+  {
+    "nim": "2201010010",
+    "nama": "Maya Sari",
+    "jurusan": "Bioteknologi",
+    "ipk": 2.99,
+    "status": "Cuti"
+  }
+]

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - Data Mahasiswa</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3><i class="fas fa-graduation-cap"></i> AdminPanel</h3>
+        </div>
+        <ul class="sidebar-menu">
+            <li class="active"><i class="fas fa-table"></i> Data Mahasiswa</li>
+            <li><i class="fas fa-cog"></i> Pengaturan</li>
+        </ul>
+    </div>
+    
+    <div class="main-content" id="mainContent">
+        <!-- Navbar -->
+        <nav class="navbar-custom">
+            <button class="btn-toggle" id="btnToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <h4>Dashboard</h4>
+            <div class="user-info">
+                <i class="fas fa-user-circle"></i> Admin
+            </div>
+        </nav>
+        <div class="content-area">
+            <div id="sectionDataMahasiswa" class="content-section active">
+                <div class="row mb-4">
+                    <div class="col-md-4 col-sm-12 mb-3">
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-users"></i></div>
+                            <div class="stat-info">
+                                <h5>Total Mahasiswa</h5>
+                                <h2 id="totalMahasiswa">0</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-12 mb-3">
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-user-graduate"></i></div>
+                            <div class="stat-info">
+                                <h5>Aktif</h5>
+                                <h2 id="mahasiswaAktif">0</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-12 mb-3">
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-trophy"></i></div>
+                            <div class="stat-info">
+                                <h5>Rata-rata IPK</h5>
+                                <h2 id="rataIPK">0.00</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-custom mb-4">
+                    <div class="card-header-custom">
+                        <h5><i class="fas fa-plus-circle"></i> Tambah/Edit Data Mahasiswa</h5>
+                    </div>
+                    <div class="card-body-custom">
+                        <form id="formMahasiswa">
+                            <input type="hidden" id="editIndex" value="">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="nim" class="form-label">NIM</label>
+                                    <input type="text" class="form-control form-control-custom" id="nim" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="nama" class="form-label">Nama Lengkap</label>
+                                    <input type="text" class="form-control form-control-custom" id="nama" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="jurusan" class="form-label">Program Studi</label>
+                                    <select class="form-control form-control-custom" id="jurusan" required>
+                                        <option value="">Pilih Prodi</option>
+                                        <option value="Teknologi Informasi">Teknologi Informasi</option>
+                                        <option value="Bioteknologi">Bioteknologi</option>
+                                        <option value="Arsitektur">Arsitektur</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="ipk" class="form-label">IPK</label>
+                                    <input type="number" step="0.01" min="0" max="4" class="form-control form-control-custom" id="ipk" required>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn-primary-custom" id="btnSubmit">
+                                        <i class="fas fa-save"></i> Simpan Data
+                                    </button>
+                                    <button type="button" class="btn-secondary-custom" id="btnReset">
+                                        <i class="fas fa-redo"></i> Reset
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card-custom">
+                    <div class="card-header-custom">
+                        <h5><i class="fas fa-list"></i> Daftar Mahasiswa</h5>
+                        <div class="search-box">
+                            <input type="text" id="searchInput" placeholder="Cari mahasiswa..." class="form-control form-control-custom">
+                        </div>
+                    </div>
+                    <div class="card-body-custom">
+                        <div class="table-responsive">
+                            <table class="table-custom">
+                                <thead>
+                                    <tr>
+                                        <th>No</th>
+                                        <th>NIM</th>
+                                        <th>Nama</th>
+                                        <th>Program Studi</th>
+                                        <th>IPK</th>
+                                        <th>Status</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tableMahasiswa">
+                                    <tr>
+                                        <td colspan="7" style="text-align: center;">Belum ada data</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="sectionPengaturan" class="content-section">
+                <h2 class="mb-4"><i class="fas fa-cog"></i> Pengaturan Sistem</h2>
+                
+                <div class="card-custom mb-4">
+                    <div class="card-header-custom">
+                        <h5><i class="fas fa-database"></i> Manajemen Data</h5>
+                    </div>
+                    <div class="card-body-custom">
+                        <p class="text-secondary mb-3">Kelola data mahasiswa yang tersimpan di browser</p>
+                        <button class="btn-danger-custom" onclick="clearAllData()">
+                            <i class="fas fa-trash-alt"></i> Hapus Semua Data
+                        </button>
+                        <button class="btn-primary-custom" onclick="exportData()">
+                            <i class="fas fa-download"></i> Export Data JSON
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-custom">
+                    <div class="card-header-custom">
+                        <h5><i class="fas fa-upload"></i> Import Data</h5>
+                    </div>
+                    <div class="card-body-custom">
+                        <p class="text-secondary mb-3">Upload file JSON untuk mengimpor data mahasiswa</p>
+                        <input type="file" id="importFile" accept=".json" class="form-control form-control-custom mb-3">
+                        <button class="btn-primary-custom" onclick="importData()">
+                            <i class="fas fa-file-import"></i> Import Data
+                        </button>
+                    </div>
+                </div>
+            </div>
+      
+    <div class="modal fade" id="deleteModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modal-custom">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-exclamation-triangle"></i> Konfirmasi Hapus</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Apakah Anda yakin ingin menghapus data mahasiswa <strong id="deleteNama"></strong>?</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary-custom" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn-danger-custom" id="confirmDelete">Hapus</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
